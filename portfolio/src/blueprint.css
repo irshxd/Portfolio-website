@@ -1,0 +1,64 @@
+.blueprint-site {
+  --bp-ink:#102842;
+  --bp-muted:#425871;
+  --bp-accent:#126487;
+  --bp-line:#bccfdb;
+  --bp-tint:#edf6fb;
+  --bp-paper:#f9fcff;
+  --bp-shadow:0 12px 35px #11355a13;
+  color:var(--bp-ink);
+}
+.blueprint-site :is(a,button,summary,input):focus-visible {
+  outline:3px solid #1675a2;
+  outline-offset:3px;
+}
+.blueprint-site :is(section[id],footer[id]) { scroll-margin-top:4.75rem; }
+.blueprint-header { background:#f9fcfff2; border-bottom:1px solid var(--bp-line); backdrop-filter:blur(12px); }
+.blueprint-header nav button { color:var(--bp-ink); }
+.blueprint-header nav button:hover { color:var(--bp-accent); }
+.blueprint-header .blueprint-nav-resume { background:var(--bp-tint); border:1px solid var(--bp-line); }
+.blueprint-section {
+  border-top:1px solid var(--bp-line);
+  background:linear-gradient(180deg,#edf6fb80,#f9fcffe8 22%,#f9fcfff5);
+  padding-block:clamp(3.5rem,7vw,6.25rem);
+}
+.blueprint-section:nth-of-type(even) {
+  background:linear-gradient(180deg,#f9fcffed,#f2f8fce8);
+}
+.blueprint-shell { max-width:1250px; margin-inline:auto; padding-inline:clamp(1.25rem,3.2vw,2.5rem); }
+.blueprint-heading { text-align:left; margin-bottom:clamp(1.75rem,4vw,2.75rem); }
+.blueprint-heading h2 {
+  color:var(--bp-ink);
+  font-size:clamp(2rem,4.4vw,3.5rem);
+  line-height:1.04;
+  letter-spacing:-.05em;
+  font-weight:800;
+  margin-top:.5rem;
+}
+.blueprint-panel {
+  background:radial-gradient(ellipse at 94% 5%,#e0f3ff98,transparent 58%),var(--bp-paper);
+  border:1px solid var(--bp-line);
+  border-radius:1.25rem;
+  box-shadow:var(--bp-shadow);
+}
+.blueprint-card { border:1px solid var(--bp-line); border-radius:1.05rem; background:var(--bp-paper); box-shadow:var(--bp-shadow); }
+.blueprint-chip { background:var(--bp-tint); color:#244a66; border:1px solid #d5e5ee; border-radius:.4rem; }
+.blueprint-primary {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:46px; padding:.7rem 1rem; border-radius:.6rem;
+  background:#123758; color:white; font-weight:700; font-size:.94rem;
+}
+.blueprint-primary:hover { background:#1b4e76; }
+.blueprint-timeline { border-left:1px solid #95b9ce; }
+.blueprint-node { background:#16749b; border:3px solid var(--bp-paper); outline:1px solid #8eafc5; }
+.blueprint-game-frame { background:#eef7fd; border:1px solid var(--bp-line); border-radius:1rem; }
+.blueprint-game-screen { background:#edf6fbd9; }
+.blueprint-footer { border-top:1px solid var(--bp-line); background:var(--bp-tint); color:var(--bp-muted); }
+.blueprint-overlay { background:#102842a3; }
+.blueprint-overlay-bar { background:var(--bp-tint); border-color:var(--bp-line); }
+@media (max-width:767px) {
+  .blueprint-section { padding-block:3.5rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .blueprint-site :is(a, button, article) { transition:none; }
+}

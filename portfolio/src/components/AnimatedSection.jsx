@@ -1,7 +1,8 @@
 import React, { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 
 const AnimatedSection = ({ children, id, className = "" }) => {
+  const reduceMotion = useReducedMotion();
   const ref = useRef(null);
   // The `once: true` option ensures the animation only happens once.
   // `amount: 0.2` means the animation triggers when 20% of the element is visible.
@@ -11,15 +12,15 @@ const AnimatedSection = ({ children, id, className = "" }) => {
     <motion.section
       id={id}
       ref={ref}
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
+      initial={reduceMotion ? false : "hidden"}
+      animate={reduceMotion || isInView ? "visible" : "hidden"}
       variants={{
         // The parent container will stagger the animation of its children.
-        visible: { transition: { staggerChildren: 0.2 } }
+        visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.2 } }
       }}
-      className={`py-24 ${className}`}
+      className={`blueprint-section ${className}`}
     >
-      <div className="container mx-auto px-6">
+      <div className="blueprint-shell">
         {children}
       </div>
     </motion.section>

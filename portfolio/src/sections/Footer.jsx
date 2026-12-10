@@ -5,16 +5,16 @@ import { portfolioData } from '../data';
 
 const Footer = () => {
     return (
-        <footer className="py-12">
-            <div className="container mx-auto px-6 text-center text-gray-500">
+        <footer className="blueprint-footer py-12">
+            <div className="blueprint-shell text-center">
                 <div className="flex justify-center items-center space-x-6 mb-4">
-                    <a href={`mailto:${portfolioData.contact.email}`} className="hover:text-sky-500 transition-transform duration-300 hover:scale-110">
+                    <a aria-label="Email" href={`mailto:${portfolioData.contact.email}`} className="hover:text-sky-500 transition-transform duration-300 hover:scale-110">
                         <Mail size={24} />
                     </a>
-                    <a href={portfolioData.contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-sky-500 transition-transform duration-300 hover:scale-110">
+                    <a aria-label="LinkedIn" href={portfolioData.contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-sky-500 transition-transform duration-300 hover:scale-110">
                         <Linkedin size={24} />
                     </a>
-                    <a href={portfolioData.contact.github} target="_blank" rel="noopener noreferrer" className="hover:text-sky-500 transition-transform duration-300 hover:scale-110">
+                    <a aria-label="GitHub" href={portfolioData.contact.github} target="_blank" rel="noopener noreferrer" className="hover:text-sky-500 transition-transform duration-300 hover:scale-110">
                         <Github size={24} />
                     </a>
                 </div>

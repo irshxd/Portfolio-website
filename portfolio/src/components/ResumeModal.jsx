@@ -64,18 +64,18 @@ const ResumeModal = ({ onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 blueprint-overlay backdrop-blur-sm z-50 flex items-center justify-center p-4">
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }}
-        className="bg-white rounded-lg shadow-2xl w-full max-w-4xl h-[90vh] flex flex-col overflow-hidden"
+        className="blueprint-panel w-full max-w-4xl h-[90vh] flex flex-col overflow-hidden"
       >
-        <div className="flex items-center justify-between p-4 border-b bg-gray-50 flex-shrink-0">
+        <div className="flex items-center justify-between p-4 blueprint-overlay-bar border-b flex-shrink-0">
           <h2 className="font-bold text-lg text-gray-800">Mohammed Adil's Resume</h2>
           <div className="flex items-center gap-4">
-            <a href={portfolioData.resumeUrl} download="Mohammed_Adil_Resume.pdf" className="flex items-center gap-2 text-sm font-semibold bg-sky-500 text-white px-4 py-2 rounded-lg hover:bg-sky-600 transition-colors">
+            <a href={portfolioData.resumeUrl} download="Mohammed_Adil_Resume.pdf" className="blueprint-primary gap-2">
               <Download size={16} /> Download PDF
             </a>
-            <button onClick={onClose} className="p-2 rounded-full text-gray-500 hover:bg-gray-200"><X size={20} /></button>
+            <button onClick={onClose} aria-label="Close résumé" className="p-2 rounded-full text-gray-500 hover:bg-gray-200"><X size={20} /></button>
           </div>
         </div>
         <div className="flex-grow p-8 overflow-y-auto">

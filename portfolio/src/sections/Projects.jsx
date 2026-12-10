@@ -1,19 +1,19 @@
+import BlueprintHeading from '../components/BlueprintHeading';
 import { portfolioData } from '../data';
 
 export default function Projects() {
   return (
-    <section id="projects" className="bg-white/90 border-y border-slate-200 py-16 md:py-24">
-      <div className="mx-auto max-w-[1250px] px-5 md:px-10">
-        <p className="edge-label">SELECTED WORK</p>
-        <h2 className="text-4xl font-bold tracking-tight text-slate-900 mt-2">Projects</h2>
+    <section id="projects" className="blueprint-section">
+      <div className="blueprint-shell">
+        <BlueprintHeading label="SELECTED WORK">Projects</BlueprintHeading>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {portfolioData.projects.slice(0, 3).map((project) => (
-            <article key={project.title} className="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 flex flex-col text-slate-700">
+            <article key={project.title} className="blueprint-card p-5 md:p-6 flex flex-col text-slate-700">
               <p className="edge-label">{project.kind}</p>
               <h3 className="text-2xl font-bold text-slate-900 mt-2">{project.title}</h3>
               <p className="mt-3 leading-relaxed">{project.description}</p>
               <ul aria-label="Technologies" className="mt-4 flex flex-wrap gap-2">
-                {project.tags.map((tag) => <li key={tag} className="rounded-md bg-sky-50 px-2 py-1 text-sm text-sky-900">{tag}</li>)}
+                {project.tags.map((tag) => <li key={tag} className="blueprint-chip px-2 py-1 text-sm">{tag}</li>)}
               </ul>
               <details className="mt-5 border-t border-slate-200 pt-4">
                 <summary className="cursor-pointer font-semibold text-slate-900">How I built it</summary>

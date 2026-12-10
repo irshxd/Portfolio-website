@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion';
 
+import './blueprint.css';
 import Header from './sections/Header';
 import Hero from './sections/Hero';
 import About from './sections/About';
@@ -54,7 +55,7 @@ export default function App() {
         }
       `}</style>
       
-      <div className="antialiased text-gray-800">
+      <div className="blueprint-site antialiased">
         {!reduceMotion && <CursorTrail />}
         <div className="blueprint-bg"></div>
         <div className="relative z-10">

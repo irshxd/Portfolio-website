@@ -1,3 +1,4 @@
+import BlueprintHeading from '../components/BlueprintHeading';
 // src/sections/Contact.jsx
 import React from 'react';
 import { motion } from 'framer-motion';
@@ -12,18 +13,16 @@ const fadeInUp = {
 
 const Contact = () => {
     return (
-        <AnimatedSection id="contact" className="bg-white">
-            <div className="max-w-2xl mx-auto text-center">
-                <motion.h2 variants={fadeInUp} className="text-4xl font-bold text-gray-900 mb-4">
-                    Get In Touch
-                </motion.h2>
+        <AnimatedSection id="contact">
+            <div className="blueprint-panel max-w-4xl p-6 md:p-9">
+                <BlueprintHeading label="CONTACT">Get in touch</BlueprintHeading>
                 <motion.p variants={fadeInUp} className="text-lg text-gray-600 mb-8">
-                    I'm currently open to new opportunities and collaborations. Let's build something amazing together.
+                    Have a working-student role or a project in mind? I’d like to hear about it.
                 </motion.p>
                 <motion.a 
                     variants={fadeInUp}
                     href={`mailto:${portfolioData.contact.email}`}
-                    className="inline-block bg-sky-500 text-white font-bold py-4 px-10 rounded-lg text-lg hover:bg-sky-600 transition-all duration-300 shadow-lg shadow-sky-500/30 hover:shadow-sky-600/40 transform hover:scale-105"
+                    className="blueprint-primary"
                 >
                     Say Hello
                 </motion.a>

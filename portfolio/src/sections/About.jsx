@@ -1,3 +1,4 @@
+import BlueprintHeading from '../components/BlueprintHeading';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { portfolioData } from '../data';
@@ -11,13 +12,10 @@ const fadeInUp = {
 
 const About = () => {
     return (
-        <AnimatedSection id="about" className="bg-white">
-            <div className="max-w-4xl mx-auto text-center">
-                <img src={portfolioData.photoUrl} width="104" height="104" loading="lazy" alt={portfolioData.name} className="mx-auto mb-5 size-26 rounded-full object-cover" />
-                <motion.h2 variants={fadeInUp} className="text-4xl font-bold mb-4 text-gray-900">
-                    About Me
-                </motion.h2>
-                <motion.div variants={fadeInUp} className="w-24 h-1 bg-sky-500 mx-auto mb-12"></motion.div>
+        <AnimatedSection id="about">
+            <div className="blueprint-panel max-w-4xl p-6 md:p-9">
+                <img src={portfolioData.photoUrl} width="104" height="104" loading="lazy" alt={portfolioData.name} className="md:float-right mb-5 md:ml-8 size-26 rounded-full object-cover ring-4 ring-sky-100" />
+                <BlueprintHeading label="PROFILE">About me</BlueprintHeading>
                 <motion.p variants={fadeInUp} className="text-lg text-gray-600 leading-relaxed">
                     {portfolioData.bio}
                 </motion.p>

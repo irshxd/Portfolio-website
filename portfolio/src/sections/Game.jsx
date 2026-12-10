@@ -1,3 +1,4 @@
+import BlueprintHeading from '../components/BlueprintHeading';
 // src/sections/Game.jsx
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
@@ -126,17 +127,14 @@ const Game = () => {
 
 
   return (
-    <AnimatedSection id="game" className="bg-white">
-      <div className="max-w-4xl mx-auto text-center">
-        <motion.h2 variants={fadeInUp} className="text-4xl font-bold mb-4 text-gray-900">
-          Take a Break
-        </motion.h2>
-        <motion.div variants={fadeInUp} className="w-24 h-1 bg-sky-500 mx-auto mb-8"></motion.div>
+    <AnimatedSection id="game">
+      <div className="blueprint-panel max-w-4xl p-5 md:p-8">
+        <BlueprintHeading label="SIDE PROJECT">Take a break</BlueprintHeading>
         <motion.p variants={fadeInUp} className="text-lg text-gray-600 mb-8">
           Fancy a quick game? Use the arrow keys on desktop or the virtual controls on mobile.
         </motion.p>
         
-        <motion.div variants={fadeInUp} className="relative aspect-video bg-gray-50 border-2 border-gray-200 rounded-lg shadow-inner overflow-hidden">
+        <motion.div variants={fadeInUp} className="blueprint-game-frame relative aspect-video overflow-hidden">
           <canvas
             ref={canvasRef}
             width={600}
@@ -144,8 +142,8 @@ const Game = () => {
             className="w-full h-full"
           />
           {!gameStarted && (
-            <div className="absolute inset-0 flex items-center justify-center bg-gray-50/80">
-              <button onClick={resetGame} className="bg-sky-500 text-white font-bold py-4 px-10 rounded-lg text-lg hover:bg-sky-600 transition-colors shadow-lg">
+            <div className="absolute inset-0 flex items-center justify-center blueprint-game-screen">
+              <button onClick={resetGame} className="blueprint-primary">
                 Start Game
               </button>
             </div>
@@ -154,7 +152,7 @@ const Game = () => {
              <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-800/80 text-white">
               <h3 className="text-4xl font-bold">Game Over</h3>
               <p className="text-xl mt-2">Your Score: {score}</p>
-              <button onClick={resetGame} className="mt-6 flex items-center gap-2 bg-sky-500 text-white font-semibold px-6 py-3 rounded-lg hover:bg-sky-600 transition-colors">
+              <button onClick={resetGame} className="blueprint-primary mt-6 gap-2">
                 <RotateCw size={18} /> Play Again
               </button>
             </div>

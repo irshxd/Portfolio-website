@@ -76,15 +76,15 @@ const CommandPalette = ({ onResumeOpen }) => {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-start justify-center pt-20">
+        <div className="fixed inset-0 blueprint-overlay backdrop-blur-sm z-50 flex items-start justify-center pt-20">
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: -20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -20 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="bg-white rounded-xl shadow-2xl w-full max-w-xl border border-gray-200"
+            className="blueprint-panel w-full max-w-xl"
           >
-            <div className="flex items-center p-4 border-b">
+            <div className="blueprint-overlay-bar flex items-center p-4 border-b">
               <Search className="text-gray-400 mr-3" size={20} />
               <input
                 ref={inputRef}
