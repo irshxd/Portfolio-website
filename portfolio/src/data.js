@@ -55,15 +55,17 @@ export const portfolioData = {
     { title: "React Admin Dashboard", kind: "WEB DASHBOARD", art: "dashboard", archive: true, description: "A React dashboard that brings data visualizations and admin views together in one interface.", githubUrl: "https://github.com/irshxd/reactAdminDashboard" }
   ],
   experience: [
-    { role: "M.Eng. in Artificial Intelligence for Smart Sensors and Actuators", company: "TH Deggendorf, Campus Cham", period: "March 2026 to present", description: "Coursework and lab work in computer vision, sensors and edge systems." },
+    { role: "M.Eng. in Artificial Intelligence for Smart Sensors and Actuators", company: "TH Deggendorf, Campus Cham", location: "Germany", art: "thd", period: "March 2026 to present", description: "Coursework and lab work in computer vision, sensors and edge systems." },
     {
       role: "Tech Head",
+      art: "ieee",
       company: "IEEE Geoscience and Remote Sensing Society (GRSS)",
       period: "2024 - 2025",
       description: "Led the technical direction of IEEE GRSS, overseeing the development and deployment of web platforms and digital infrastructure for events and initiatives. Coordinated tech teams to execute seminars and hackathons."
     },
     {
       role: "Freelance E-Commerce Developer",
+      art: "commerce",
       company: "Confidential Client",
       period: "2023 - 2025",
       description: "Developed a custom MERN stack e-commerce platform, featuring secure JWT authentication, product filtering, and an integrated payment gateway."

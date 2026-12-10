@@ -1,43 +1,34 @@
 import BlueprintHeading from '../components/BlueprintHeading';
-// src/sections/Experience.jsx
-import React from 'react';
-import { motion } from 'framer-motion';
+import ProjectArt from '../components/ProjectArt';
 import { portfolioData } from '../data';
 import AnimatedSection from '../components/AnimatedSection';
 
-// Reusable animation variant
-const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
-};
+const { education, experience } = portfolioData;
+const timeline = [
+  ...experience,
+  { role: education.degree, company: education.institution, period: education.period, art: 'bachelor' },
+];
 
-const Experience = () => {
-    return (
-        <AnimatedSection id="experience">
-            <BlueprintHeading label="BACKGROUND">Career journey</BlueprintHeading>
-            <div className="blueprint-panel max-w-4xl p-6 md:p-9">
-                <div className="blueprint-timeline relative pl-7 md:pl-10">
-                    {/* Experience Items */}
-                    {portfolioData.experience.map((job, index) => (
-                        <motion.div variants={fadeInUp} key={`job-${index}`} className="relative mb-12">
-                            <div className="blueprint-node absolute -left-[36px] md:-left-[48px] top-1 size-4 rounded-full"></div>
-                            <p className="text-sm text-gray-500 mb-1">{job.period}</p>
-                            <h3 className="text-xl font-bold text-gray-800">{job.role}</h3>
-                            <p className="text-lg text-sky-600 mb-2">{job.company}</p>
-                            <p className="text-gray-600">{job.description}</p>
-                        </motion.div>
-                    ))}
-                    {/* Education Item */}
-                    <motion.div variants={fadeInUp} className="relative">
-                        <div className="blueprint-node absolute -left-[36px] md:-left-[48px] top-1 size-4 rounded-full"></div>
-                        <p className="text-sm text-gray-500 mb-1">{portfolioData.education.period}</p>
-                        <h3 className="text-xl font-bold text-gray-800">{portfolioData.education.degree}</h3>
-                        <p className="text-lg text-sky-600">{portfolioData.education.institution}</p>
-                    </motion.div>
-                </div>
-            </div>
-        </AnimatedSection>
-    );
-};
-
-export default Experience;
+export default function Experience() {
+  return (
+    <AnimatedSection id="experience">
+      <BlueprintHeading label="BACKGROUND">Career journey</BlueprintHeading>
+      <div className="blueprint-panel max-w-4xl p-6 md:p-9">
+        <ol className="blueprint-timeline">
+          {timeline.map(entry => (
+            <li className="career-entry" key={entry.role}>
+              <span className="blueprint-node career-entry__node" aria-hidden="true" />
+              <div>
+                <p className="edge-label">{entry.period}</p>
+                <h3 className="mt-1 text-xl font-bold">{entry.role}</h3>
+                <p className="mt-1 text-sky-800">{entry.company}{entry.location && `, ${entry.location}`}</p>
+                {entry.description && <p className="mt-2 leading-relaxed text-slate-700">{entry.description}</p>}
+              </div>
+              <ProjectArt kind={entry.art} />
+            </li>
+          ))}
+        </ol>
+      </div>
+    </AnimatedSection>
+  );
+}

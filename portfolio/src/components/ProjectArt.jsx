@@ -1,4 +1,32 @@
 const artwork = {
+  thd: <>
+    <path d="M37 81h16l10-17 13 34 15-46 15 29h26m60 0h91" />
+    <rect x="132" y="46" width="60" height="70" rx="8" fill="#d7effb" />
+    <rect x="147" y="63" width="30" height="36" rx="4" fill="#f3fbff" />
+    <path d="M151 38v8m22-8v8m-22 70v8m22-8v8m-49-63h8m-8 39h8m60-39h8m-8 39h8m-49-20 8 8 14-16" />
+    <circle cx="266" cy="81" r="13" fill="#f3fbff" /><circle cx="266" cy="81" r="4" />
+  </>,
+  ieee: <>
+    <circle cx="160" cy="81" r="39" fill="#d7effb" />
+    <ellipse cx="160" cy="81" rx="17" ry="39" />
+    <path d="M123 71h73m-73 21h73M160 42v78" />
+    <ellipse cx="160" cy="81" rx="87" ry="24" transform="rotate(-18 160 81)" strokeDasharray="4 5" />
+    <g transform="translate(224 43) rotate(-18)">
+      <rect x="-8" y="-10" width="16" height="20" rx="3" fill="#d7effb" />
+      <path d="M-25 0h17M8 0h17" /><rect x="-30" y="-6" width="15" height="12" rx="2" fill="#f3fbff" /><rect x="15" y="-6" width="15" height="12" rx="2" fill="#f3fbff" />
+    </g>
+  </>,
+  commerce: <>
+    <rect x="62" y="34" width="196" height="94" rx="9" fill="#f3fbff" />
+    <path d="M62 54h196m-182-10h3m8 0h3m8 0h3" />
+    <rect x="79" y="68" width="41" height="39" rx="4" fill="#d7effb" /><rect x="132" y="68" width="41" height="39" rx="4" fill="#d7effb" />
+    <path d="M87 116h24m30 0h24m21-40h9l8 24h28l6-18h-40" /><circle cx="208" cy="109" r="3" /><circle cx="228" cy="109" r="3" />
+  </>,
+  bachelor: <>
+    <path d="M161 57c-17-12-47-17-78-11v66c28-5 56-3 78 8 22-11 50-13 78-8V46c-31-6-61-1-78 11Z" fill="#f3fbff" />
+    <path d="M161 57v63m-62-57c15-2 31 0 45 7m-45 8c15-2 31 0 45 7m-45 8c15-2 31 0 45 7m34-15 17-17 23 19-33 10 10-29" />
+    <circle cx="178" cy="85" r="4" fill="#d7effb" /><circle cx="195" cy="68" r="4" fill="#d7effb" /><circle cx="218" cy="87" r="4" fill="#d7effb" /><circle cx="185" cy="97" r="4" fill="#d7effb" />
+  </>,
   mnemosyne: <>
     <path d="M92 80h40m57 0h46" strokeDasharray="4 5" />
     <rect x="36" y="58" width="56" height="43" rx="8" fill="#f3fbff" />
