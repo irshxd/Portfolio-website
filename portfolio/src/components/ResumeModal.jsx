@@ -30,7 +30,7 @@ const ResumeModal = ({ onClose }) => {
         The section is "${sectionTitle}".
         Here is the relevant data from his resume:
         - Summary: ${portfolioData.summary}
-        - Projects: ${portfolioData.projects.map(p => `${p.title}: ${p.description}`).join('\n')}
+        - Projects: ${portfolioData.projects.filter(p => p.description).map(p => `${p.title}: ${p.description}`).join('\n')}
         - Experience: ${portfolioData.experience.map(e => `${e.role} at ${e.company}: ${e.description}`).join('\n')}
         
         Your task is to elaborate on the "${sectionTitle}" section in 2-3 concise, professional sentences.
@@ -83,7 +83,7 @@ const ResumeModal = ({ onClose }) => {
             <p>{portfolioData.summary}</p>
           </ResumeSection>
           <ResumeSection title="Projects" onAiExplain={handleAiExplain}>
-            <ul>{portfolioData.projects.map((p, i) => <li key={i}><strong>{p.title}:</strong> {p.description}</li>)}</ul>
+            <ul>{portfolioData.projects.filter(p => p.description).map((p, i) => <li key={i}><strong>{p.title}:</strong> {p.description}</li>)}</ul>
           </ResumeSection>
           <ResumeSection title="Experience" onAiExplain={handleAiExplain}>
             {portfolioData.experience.map((e, i) => <div key={i} className="mb-2"><p><strong>{e.role}</strong> - {e.company}</p><p className="text-sm text-gray-600">{e.description}</p></div>)}

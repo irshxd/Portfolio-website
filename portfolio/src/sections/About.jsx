@@ -13,6 +13,7 @@ const About = () => {
     return (
         <AnimatedSection id="about" className="bg-white">
             <div className="max-w-4xl mx-auto text-center">
+                <img src={portfolioData.photoUrl} width="104" height="104" loading="lazy" alt={portfolioData.name} className="mx-auto mb-5 size-26 rounded-full object-cover" />
                 <motion.h2 variants={fadeInUp} className="text-4xl font-bold mb-4 text-gray-900">
                     About Me
                 </motion.h2>

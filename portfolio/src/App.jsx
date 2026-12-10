@@ -1,6 +1,6 @@
 // src/App.jsx
 import React, { useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion';
 
 import Header from './sections/Header';
 import Hero from './sections/Hero';
@@ -18,8 +18,10 @@ import CursorTrail from './components/CursorTrail';
 export default function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
 
+  const reduceMotion = useReducedMotion();
+
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <style>{`
         body { font-family: 'Inter', sans-serif; }
         .blueprint-bg {
@@ -53,16 +55,16 @@ export default function App() {
       `}</style>
       
       <div className="antialiased text-gray-800">
-        <CursorTrail />
+        {!reduceMotion && <CursorTrail />}
         <div className="blueprint-bg"></div>
         <div className="relative z-10">
           <CommandPalette onResumeOpen={() => setIsResumeOpen(true)} />
           <Header onResumeOpen={() => setIsResumeOpen(true)} />
           <main>
             <Hero />
+            <Projects />
             <About />
             <Skills />
-            <Projects />
             <Experience />
             <Contact />
             <Game />
@@ -74,6 +76,6 @@ export default function App() {
           {isResumeOpen && <ResumeModal onClose={() => setIsResumeOpen(false)} />}
         </AnimatePresence>
       </div>
-    </>
+    </MotionConfig>
   );
 }

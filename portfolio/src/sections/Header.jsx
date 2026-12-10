@@ -1,7 +1,7 @@
 // src/sections/Header.jsx
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Menu, X, FileText, Gamepad2 } from 'lucide-react';
+import { Menu, X, FileText } from 'lucide-react';
 import { portfolioData } from '../data';
 
 // We now accept an `onResumeOpen` prop from App.jsx
@@ -15,10 +15,10 @@ const Header = ({ onResumeOpen }) => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    const navLinks = ["About", "Skills", "Projects", "Game", "Contact"];
+    const navLinks = ["Projects", "About", "Skills", "Contact"];
 
     const scrollToSection = (id) => {
-        document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
         setIsOpen(false);
     };
 
@@ -33,7 +33,6 @@ const Header = ({ onResumeOpen }) => {
                         <nav className="hidden md:flex items-center space-x-8">
                             {navLinks.map((link) => (
                                 <button key={link} onClick={() => scrollToSection(link)} className="text-lg text-gray-600 hover:text-sky-500 transition-colors flex items-center gap-2">
-                                    {link === "Game" && <Gamepad2 size={20} />}
                                     {link}
                                 </button>
                             ))}
@@ -46,7 +45,7 @@ const Header = ({ onResumeOpen }) => {
                             </button>
                         </nav>
                         <div className="md:hidden">
-                            <button onClick={() => setIsOpen(!isOpen)} className="text-gray-700 focus:outline-none">
+                            <button onClick={() => setIsOpen(!isOpen)} aria-label={isOpen ? "Close menu" : "Open menu"} aria-expanded={isOpen} className="text-gray-700 focus:outline-none">
                                 {isOpen ? <X size={24} /> : <Menu size={24} />}
                             </button>
                         </div>
@@ -58,7 +57,6 @@ const Header = ({ onResumeOpen }) => {
                     <div className="flex flex-col items-center py-4 space-y-4">
                         {navLinks.map((link) => (
                             <button key={link} onClick={() => scrollToSection(link)} className="text-lg text-gray-700 hover:text-sky-500 w-full py-2 transition-colors flex items-center justify-center gap-2">
-                                {link === "Game" && <Gamepad2 size={22} />}
                                 {link}
                             </button>
                         ))}
