@@ -25,6 +25,7 @@ export const portfolioData = {
   projects: [
     {
       title: "Mnemosyne",
+      art: "mnemosyne",
       kind: "EDGE AI PROTOTYPE",
       description: "An offline camera-to-speech pipeline that describes live camera frames with a local vision-language model on Apple Silicon.",
       notes: "I separated camera capture from inference so the preview stays responsive while the model works, and logged latency and memory use. The project is a desktop prototype, not a deployed wearable.",
@@ -33,6 +34,7 @@ export const portfolioData = {
     },
     {
       title: "DeutschLernen",
+      art: "deutsch",
       kind: "LIVE WEB APP",
       description: "A German practice app that remembers progress in the browser without an account or a server-side database.",
       notes: "I built the interface in React and kept progress browser-local. The optional AI features need a user-supplied Gemini key stored in that browser.",
@@ -42,14 +44,15 @@ export const portfolioData = {
     },
     {
       title: "GrowSense",
+      art: "grow",
       kind: "SENSOR DASHBOARD",
       description: "A plant-monitoring dashboard for temperature, humidity and soil pH.",
       notes: "I used React to bring the readings into one dashboard so changes in growing conditions are easier to spot.",
       githubUrl: "https://github.com/irshxd/GrowSense",
       tags: ["React", "Vite", "IoT"]
     },
-    { title: "Secure Space", githubUrl: "https://github.com/irshxd/women_Safety_platform" },
-    { title: "React Admin Dashboard", githubUrl: "https://github.com/irshxd/reactAdminDashboard" }
+    { title: "Secure Space", kind: "SAFETY PLATFORM", art: "secure", archive: true, description: "A web project combining community-reviewed routes and an SOS alert feature.", githubUrl: "https://github.com/irshxd/women_Safety_platform" },
+    { title: "React Admin Dashboard", kind: "WEB DASHBOARD", art: "dashboard", archive: true, description: "A React dashboard that brings data visualizations and admin views together in one interface.", githubUrl: "https://github.com/irshxd/reactAdminDashboard" }
   ],
   experience: [
     { role: "M.Eng. in Artificial Intelligence for Smart Sensors and Actuators", company: "TH Deggendorf, Campus Cham", period: "March 2026 to present", description: "Coursework and lab work in computer vision, sensors and edge systems." },

@@ -62,3 +62,49 @@
 @media (prefers-reduced-motion:reduce) {
   .blueprint-site :is(a, button, article) { transition:none; }
 }
+
+.blueprint-heading { text-align:center; }
+.blueprint-about {
+  max-width:1080px; margin-inline:auto; display:grid;
+  grid-template-columns:minmax(0,1.7fr) minmax(185px, .75fr);
+  align-items:center; gap:clamp(1.75rem,5vw,5rem);
+}
+.blueprint-about__copy .blueprint-heading { text-align:left; margin-bottom:1.15rem; }
+.blueprint-portrait {
+  position:relative; isolation:isolate; justify-self:center; width:min(100%,290px);
+  aspect-ratio:1; padding:7px; border:1px solid var(--bp-line);
+  border-radius:50%; background:var(--bp-paper); box-shadow:0 15px 40px #11355a26;
+}
+.blueprint-portrait::before {
+  content:""; position:absolute; border:1px dashed #91b6cd; inset:-10px;
+  pointer-events:none; border-radius:50%;
+}
+.blueprint-portrait img {
+  width:100%; height:100%; display:block; object-fit:cover; object-position:50% 34%;
+  border-radius:50%;
+}
+.blueprint-section > .blueprint-shell > .blueprint-panel { margin-inline:auto; }
+.project-grid {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1rem,2.4vw,1.5rem);
+}
+.project-archive { max-width:780px; margin:clamp(2.5rem,5vw,3.75rem) auto 0; }
+.project-grid--archive { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:1.25rem; }
+.project-tile { min-width:0; overflow:hidden; display:flex; flex-direction:column; }
+.project-tile__body { flex:1; display:flex; flex-direction:column; padding:clamp(1.05rem,2.5vw,1.5rem); }
+.project-drawing {
+  padding:.25rem .4rem; color:#14658b; border-bottom:1px solid var(--bp-line);
+  background:
+    linear-gradient(#aacfe243 1px,transparent 1px),
+    linear-gradient(90deg,#aacfe243 1px,transparent 1px),
+    radial-gradient(ellipse at 56% 68%,#d9effb,#f2faff);
+  background-size:16px 16px,16px 16px,100% 100%;
+}
+.project-drawing svg { width:100%; height:auto; display:block; max-height:172px; }
+.project-drawing__guides { opacity:.5; }
+.project-drawing-text { stroke:none; fill:#105575; font:600 12px ui-monospace,monospace; }
+@media (max-width:767px) {
+  .blueprint-about { grid-template-columns:1fr; gap:1.75rem; }
+  .blueprint-about__copy .blueprint-heading { text-align:center; }
+  .blueprint-portrait { width:min(58vw,230px); }
+  .project-grid { grid-template-columns:minmax(0,1fr); max-width:460px; margin-inline:auto; }
+}
