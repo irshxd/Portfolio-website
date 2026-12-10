@@ -12,9 +12,9 @@ export default function Hero() {
   return (
     <section id="hero" className="edge-hero">
       <div className="edge-hero__copy">
-        <p className="edge-label">APPLIED AI / COMPUTER VISION / EDGE AI</p>
+        <p className="edge-label">APPLIED AI / SOFTWARE ENGINEERING</p>
         <h1>{portfolioData.name}</h1>
-        <p className="edge-hero__intro">I build AI systems that make sense of cameras and sensors.</p>
+        <p className="edge-hero__intro">I build practical software, from AI-powered web apps to models that run on-device.</p>
         <p className="edge-hero__detail">M.Eng. student at TH Deggendorf, Campus Cham. Open to working-student roles in applied AI and software engineering.</p>
         <div className="edge-actions">
           <a className="edge-primary" href="#projects">See projects</a>

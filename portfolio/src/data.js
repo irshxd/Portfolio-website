@@ -4,7 +4,7 @@ import { Code, Database, Cloud, Wrench } from 'lucide-react';
 export const portfolioData = {
   name: "Mohammed Adil",
   title: "Applied AI & Computer Vision",
-  resumeUrl: "/Mohammed_Adil_resume.pdf",
+  resumeUrl: "/Mohammed_Adil_resume.pdf?v=2026-12",
   summary: "M.Eng. student at TH Deggendorf with hands-on work in computer vision, local AI inference and full-stack applications.",
   bio: "I’m pursuing an M.Eng. in Artificial Intelligence for Smart Sensors and Actuators at TH Deggendorf, Campus Cham. I like building systems that turn camera frames or sensor readings into useful feedback. I also build web apps, including one I use to practice German.",
   contact: {
